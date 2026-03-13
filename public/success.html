@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>تم الدفع – SubsBH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#080810;color:#fff;font-family:'Cairo',sans-serif;min-height:100vh;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+      text-align:center;}
+    .card{background:#111120;border:1px solid rgba(59,110,248,.25);border-radius:22px;
+      padding:44px 36px;max-width:480px;width:100%;}
+    .icon-wrap{width:90px;height:90px;border-radius:50%;
+      background:linear-gradient(135deg,rgba(37,211,102,.15),rgba(37,211,102,.05));
+      border:2px solid rgba(37,211,102,.4);display:flex;align-items:center;justify-content:center;
+      margin:0 auto 24px;font-size:2.8rem;}
+    h1{font-size:1.7rem;font-weight:900;margin-bottom:8px;color:#4ade80;}
+    .subtitle{color:#a0a0b8;font-size:.95rem;margin-bottom:28px;}
+    .order-box{background:rgba(59,110,248,.08);border:1px solid rgba(59,110,248,.2);
+      border-radius:14px;padding:18px;margin-bottom:26px;text-align:start;}
+    .order-row{display:flex;justify-content:space-between;align-items:center;
+      padding:6px 0;font-size:.9rem;}
+    .order-row+.order-row{border-top:1px solid rgba(255,255,255,.06);}
+    .order-row span:first-child{color:#a0a0b8;}
+    .order-row span:last-child{font-weight:700;}
+    .status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;
+      border-radius:50px;font-size:.8rem;font-weight:700;}
+    .status-paid{background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.4);color:#4ade80;}
+    .status-pending{background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.4);color:#fbbf24;}
+    .wa-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:50px;
+      background:#25D366;color:#fff;font-size:.95rem;font-weight:700;text-decoration:none;
+      box-shadow:0 0 20px rgba(37,211,102,.3);transition:all .25s;margin-bottom:12px;width:100%;justify-content:center;}
+    .wa-btn:hover{background:#20bd5a;transform:translateY(-1px);}
+    .home-btn{display:inline-block;padding:12px 28px;border-radius:50px;
+      border:1.5px solid rgba(59,110,248,.35);color:#fff;font-size:.9rem;font-weight:600;
+      text-decoration:none;transition:all .25s;width:100%;text-align:center;}
+    .home-btn:hover{border-color:#3b6ef8;background:rgba(59,110,248,.1);}
+    .spinner{width:28px;height:28px;border:3px solid rgba(59,110,248,.2);
+      border-top-color:#3b6ef8;border-radius:50%;animation:spin .8s linear infinite;margin:auto;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .note{font-size:.8rem;color:#a0a0b8;margin-top:18px;line-height:1.7;}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div id="loadingState" style="padding:20px;">
+    <div class="spinner"></div>
+    <p style="color:#a0a0b8;margin-top:12px;font-size:.9rem;">جاري التحقق من الدفع...</p>
+  </div>
+
+  <div id="successState" style="display:none;">
+    <div class="icon-wrap">✅</div>
+    <h1>تم الدفع بنجاح!</h1>
+    <p class="subtitle">شكراً لك! سيتم إرسال اشتراكك خلال دقائق.</p>
+    <div class="order-box" id="orderDetails"></div>
+    <a class="wa-btn" id="waConfirm" href="https://wa.me/97338135242" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      تواصل للاستلام
+    </a>
+    <a class="home-btn" href="/">العودة للمتجر</a>
+    <p class="note">سيتواصل معك فريق SubsBH على رقمك خلال دقائق لتسليم الاشتراك.</p>
+  </div>
+
+  <div id="pendingState" style="display:none;">
+    <div class="icon-wrap" style="border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.08);">⏳</div>
+    <h1 style="color:#fbbf24;">الدفع قيد المعالجة</h1>
+    <p class="subtitle">طلبك مسجل. سيتم تأكيد الدفع خلال لحظات.</p>
+    <a class="wa-btn" href="https://wa.me/97338135242?text=مرحبا، أريد متابعة طلبي" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      تواصل معنا على واتساب
+    </a>
+    <a class="home-btn" href="/">العودة للمتجر</a>
+  </div>
+
+  <div id="failedState" style="display:none;">
+    <div class="icon-wrap" style="border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08);">❌</div>
+    <h1 style="color:#f87171;">فشل الدفع</h1>
+    <p class="subtitle">لم يتم إتمام الدفع. يمكنك المحاولة مجدداً.</p>
+    <a class="wa-btn" href="https://wa.me/97338135242?text=مرحبا، واجهت مشكلة في الدفع" target="_blank" rel="noopener">
+      تواصل للمساعدة
+    </a>
+    <a class="home-btn" href="/">العودة للمتجر</a>
+  </div>
+</div>
+
+<script>
+  const params  = new URLSearchParams(location.search);
+  const orderId = params.get('orderId');
+  const tapId   = params.get('tap_id'); // Tap appends this on redirect
+
+  async function checkStatus() {
+    if (!orderId && !tapId) { showState('pendingState'); return; }
+    try {
+      if (tapId) {
+        const res  = await fetch(`/api/payment/verify/${tapId}`);
+        const data = await res.json();
+        const s    = (data.status || '').toLowerCase();
+        if (s === 'captured' || s === 'authorized') {
+          showSuccess(data);
+        } else if (s === 'failed' || s === 'declined' || s === 'cancelled') {
+          showState('failedState');
+        } else {
+          showState('pendingState');
+        }
+      } else {
+        const res  = await fetch(`/api/orders/${orderId}/status`);
+        const data = await res.json();
+        if (data.paymentStatus === 'paid') showSuccess(data);
+        else if (data.paymentStatus === 'failed') showState('failedState');
+        else showState('pendingState');
+      }
+    } catch {
+      showState('pendingState');
+    }
+  }
+
+  function showSuccess(data) {
+    document.getElementById('orderDetails').innerHTML = `
+      <div class="order-row"><span>رقم الطلب</span><span>${data.orderNumber || '–'}</span></div>
+      <div class="order-row"><span>المنتج</span><span>${data.productName || '–'}</span></div>
+      <div class="order-row"><span>المبلغ</span><span>${data.amount ? data.amount.toFixed(3)+' BD' : '–'}</span></div>
+      <div class="order-row"><span>حالة الدفع</span><span class="status-badge status-paid">✅ مدفوع</span></div>`;
+    const num = data.orderNumber || '';
+    const msg = encodeURIComponent(`مرحبا، تم دفع طلبي رقم ${num} – ${data.productName || ''}`);
+    document.getElementById('waConfirm').href = `https://wa.me/97338135242?text=${msg}`;
+    showState('successState');
+  }
+
+  function showState(id) {
+    document.getElementById('loadingState').style.display  = 'none';
+    document.getElementById('successState').style.display  = 'none';
+    document.getElementById('pendingState').style.display  = 'none';
+    document.getElementById('failedState').style.display   = 'none';
+    document.getElementById(id).style.display = 'block';
+  }
+
+  checkStatus();
+</script>
+</body>
+</html>

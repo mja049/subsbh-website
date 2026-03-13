@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubsBH – اشتراكات رقمية</title>
+  <meta name="description" content="SubsBH – أفضل الاشتراكات الرقمية في البحرين. Gemini Pro, ChatGPT Pro, Canva Pro وأكثر." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#080810; --bg2:#0d0d1a; --card:#111120; --card2:#161628;
+      --blue:#3b6ef8; --blue2:#5585ff; --blue-glow:rgba(59,110,248,.35);
+      --purple:#6c5ce7; --teal:#00cec9; --white:#fff; --gray:#a0a0b8;
+      --border:rgba(59,110,248,.2); --radius:18px;
+      --font-ar:'Cairo',sans-serif; --font-en:'Inter',sans-serif;
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--white);font-family:var(--font-ar);line-height:1.6;overflow-x:hidden;}
+    body.en{font-family:var(--font-en);direction:ltr;}
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+    button{cursor:pointer;border:none;background:none;font-family:inherit;}
+
+    /* ── Circuit BG ── */
+    .circuit-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+    .circuit-bg svg{width:100%;height:100%;opacity:.055;}
+    body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.025;}
+    .layer{position:relative;z-index:2;}
+
+    /* ── NAV ── */
+    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+      padding:14px 5%;background:rgba(8,8,16,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+    .nav-logo{display:flex;align-items:center;gap:10px;}
+    .nav-logo img{width:36px;height:36px;border-radius:8px;}
+    .nav-logo span{font-size:1.2rem;font-weight:900;letter-spacing:-.3px;}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .lang-btn{padding:6px 16px;border-radius:50px;border:1.5px solid var(--border);color:var(--gray);font-size:.82rem;font-weight:700;transition:all .2s;}
+    .lang-btn:hover{border-color:var(--blue);color:var(--white);}
+    .nav-cta{padding:9px 20px;border-radius:50px;background:var(--blue);color:var(--white);font-size:.85rem;font-weight:700;
+      box-shadow:0 0 20px var(--blue-glow);transition:all .25s;}
+    .nav-cta:hover{background:var(--blue2);transform:translateY(-1px);}
+
+    /* ── HERO ── */
+    .hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:80px 5% 60px;position:relative;}
+    .orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:-1;}
+    .orb-1{width:420px;height:420px;background:rgba(59,110,248,.16);top:-100px;right:-100px;}
+    .orb-2{width:320px;height:320px;background:rgba(108,92,231,.11);bottom:0;left:-80px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:50px;
+      border:1px solid var(--border);background:rgba(59,110,248,.08);font-size:.8rem;font-weight:700;color:var(--blue2);margin-bottom:26px;}
+    .hero-badge span{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 1.8s infinite;}
+    .hero h1{font-size:clamp(2rem,5.5vw,3.8rem);font-weight:900;line-height:1.15;max-width:780px;margin-bottom:18px;}
+    .gradient{background:linear-gradient(135deg,var(--blue2) 0%,var(--purple) 50%,var(--teal) 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .hero p{font-size:clamp(.95rem,2vw,1.15rem);color:var(--gray);max-width:540px;margin-bottom:38px;}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+    .btn-primary{padding:14px 34px;border-radius:50px;background:var(--blue);color:var(--white);
+      font-size:1rem;font-weight:700;box-shadow:0 0 28px var(--blue-glow);transition:all .25s;}
+    .btn-primary:hover{background:var(--blue2);transform:translateY(-2px);}
+    .btn-outline{padding:14px 34px;border-radius:50px;border:1.5px solid var(--border);color:var(--white);
+      font-size:1rem;font-weight:600;transition:all .25s;}
+    .btn-outline:hover{border-color:var(--blue);background:rgba(59,110,248,.1);}
+
+    /* ── TRUST STRIP ── */
+    .trust-strip{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;
+      padding:36px 5%;border-bottom:1px solid var(--border);}
+    .trust-item{display:flex;align-items:center;gap:10px;}
+    .trust-item .ti-icon{font-size:1.5rem;}
+    .trust-item strong{font-size:.88rem;}
+    .trust-item em{font-size:.76rem;color:var(--gray);font-style:normal;display:block;}
+
+    /* ── SECTION ── */
+    .section{padding:72px 5%;}
+    .section-header{text-align:center;margin-bottom:48px;}
+    .section-header h2{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;margin-bottom:10px;}
+    .section-header p{color:var(--gray);font-size:1rem;max-width:520px;margin:auto;}
+    .section-line{width:56px;height:4px;border-radius:4px;
+      background:linear-gradient(90deg,var(--blue),var(--purple));margin:12px auto 0;}
+
+    /* ── PRODUCTS GRID ── */
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;max-width:1080px;margin:auto;}
+    .product-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      overflow:hidden;transition:transform .3s,box-shadow .3s;position:relative;}
+    .product-card:hover{transform:translateY(-6px);box-shadow:0 20px 55px rgba(59,110,248,.18);border-color:rgba(59,110,248,.42);}
+    .product-card.featured{border-color:rgba(59,110,248,.5);box-shadow:0 0 28px rgba(59,110,248,.1);}
+    .featured-badge{position:absolute;top:14px;background:linear-gradient(135deg,var(--blue),var(--purple));
+      color:var(--white);font-size:.7rem;font-weight:700;padding:4px 14px;border-radius:50px;}
+    html[dir="rtl"] .featured-badge{right:14px;}
+    html[dir="ltr"] .featured-badge{left:14px;}
+    .card-img-wrap{background:linear-gradient(135deg,#0d0d24,#111130);display:flex;align-items:center;
+      justify-content:center;height:190px;position:relative;overflow:hidden;}
+    .card-img-wrap::after{content:'';position:absolute;inset:0;
+      background:radial-gradient(circle at center,rgba(59,110,248,.08),transparent 70%);}
+    .icon-circle{width:105px;height:105px;border-radius:50%;border:1.5px solid rgba(255,255,255,.15);
+      display:flex;align-items:center;justify-content:center;z-index:1;overflow:hidden;}
+    .icon-circle img{width:65px;height:65px;object-fit:contain;}
+    .card-body{padding:20px;}
+    .card-service{font-size:.72rem;font-weight:700;color:var(--blue2);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+    .card-title{font-size:1.25rem;font-weight:800;margin-bottom:4px;}
+    .card-desc{font-size:.85rem;color:var(--gray);margin-bottom:16px;}
+    .card-meta{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+    .meta-tag{display:flex;align-items:center;gap:5px;background:rgba(59,110,248,.1);
+      border:1px solid rgba(59,110,248,.2);border-radius:50px;padding:4px 12px;font-size:.76rem;color:var(--blue2);font-weight:600;}
+    .card-price{display:flex;align-items:baseline;gap:6px;margin-bottom:16px;}
+    .price-amount{font-size:1.85rem;font-weight:900;}
+    .price-currency{font-size:.95rem;font-weight:700;color:var(--blue2);}
+    .card-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--blue),#5068e2);
+      color:var(--white);font-size:.93rem;font-weight:700;border-radius:12px;
+      box-shadow:0 4px 18px rgba(59,110,248,.3);transition:all .25s;}
+    .card-btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(59,110,248,.45);}
+
+    /* ── HOW IT WORKS ── */
+    .steps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;max-width:860px;margin:auto;}
+    .step-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:26px 20px;text-align:center;transition:transform .3s;}
+    .step-card:hover{transform:translateY(-4px);border-color:rgba(59,110,248,.4);}
+    .step-icon{font-size:2rem;margin-bottom:12px;}
+    .step-title{font-size:.95rem;font-weight:700;margin-bottom:6px;}
+    .step-desc{font-size:.83rem;color:var(--gray);}
+
+    /* ── PAYMENT ── */
+    .payment-section{background:var(--bg2);}
+    .payment-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:860px;margin:auto;}
+    .pay-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:26px 18px;text-align:center;transition:all .25s;}
+    .pay-card:hover{border-color:rgba(59,110,248,.4);transform:translateY(-3px);}
+    .pay-icon{font-size:2.6rem;margin-bottom:10px;}
+    .pay-name{font-size:1rem;font-weight:700;margin-bottom:4px;}
+    .pay-sub{font-size:.8rem;color:var(--gray);}
+    .pay-card.benefit{border-color:rgba(220,38,38,.3);background:linear-gradient(135deg,#1a0d0d,var(--card));}
+    .pay-card.benefit:hover{border-color:rgba(220,38,38,.55);}
+
+    /* ── CTA ── */
+    .cta-section{text-align:center;padding:72px 5%;
+      background:linear-gradient(135deg,rgba(59,110,248,.07),rgba(108,92,231,.04));
+      border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .cta-section h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;margin-bottom:12px;}
+    .cta-section p{color:var(--gray);font-size:.98rem;max-width:480px;margin:0 auto 32px;}
+    .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn-wa{display:inline-flex;align-items:center;gap:10px;padding:13px 30px;border-radius:50px;
+      background:#25D366;color:var(--white);font-size:.95rem;font-weight:700;
+      transition:all .25s;box-shadow:0 0 22px rgba(37,211,102,.3);}
+    .btn-wa:hover{background:#20bd5a;transform:translateY(-2px);}
+
+    /* ── FOOTER ── */
+    footer{padding:36px 5%;border-top:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;}
+    .footer-logo{display:flex;align-items:center;gap:10px;}
+    .footer-logo img{width:30px;border-radius:6px;}
+    .footer-logo span{font-size:1.05rem;font-weight:800;}
+    footer p{color:var(--gray);font-size:.8rem;}
+
+    /* ── FLOAT WA ── */
+    .wa-float{position:fixed;bottom:26px;z-index:200;width:56px;height:56px;border-radius:50%;
+      background:#25D366;color:var(--white);display:flex;align-items:center;justify-content:center;
+      font-size:1.5rem;box-shadow:0 5px 22px rgba(37,211,102,.5);transition:transform .3s;}
+    html[dir="rtl"] .wa-float{left:26px;}
+    html[dir="ltr"] .wa-float{right:26px;}
+    .wa-float:hover{transform:scale(1.1);}
+
+    /* ── MODAL ── */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);
+      z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;
+      opacity:0;pointer-events:none;transition:opacity .3s;}
+    .modal-overlay.open{opacity:1;pointer-events:all;}
+    .modal{background:var(--card2);border:1px solid var(--border);border-radius:22px;
+      width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:32px;position:relative;
+      transform:translateY(20px);transition:transform .3s;}
+    .modal-overlay.open .modal{transform:translateY(0);}
+    .modal-close{position:absolute;top:16px;font-size:1.4rem;color:var(--gray);padding:4px 10px;
+      border-radius:8px;transition:color .2s;}
+    html[dir="rtl"] .modal-close{left:16px;}
+    html[dir="ltr"] .modal-close{right:16px;}
+    .modal-close:hover{color:var(--white);}
+    .modal h2{font-size:1.3rem;font-weight:800;margin-bottom:6px;}
+    .modal .modal-sub{font-size:.85rem;color:var(--gray);margin-bottom:22px;}
+    .selected-product-info{background:rgba(59,110,248,.08);border:1px solid var(--border);
+      border-radius:12px;padding:14px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;}
+    .spi-name{font-weight:700;font-size:.95rem;}
+    .spi-price{font-size:1.2rem;font-weight:900;color:var(--blue2);}
+    label{display:block;font-size:.83rem;font-weight:600;color:var(--gray);margin-bottom:6px;margin-top:14px;}
+    input{width:100%;padding:12px 16px;background:#0d0d1e;border:1.5px solid var(--border);
+      border-radius:12px;color:var(--white);font-size:.95rem;font-family:inherit;outline:none;transition:border-color .2s;}
+    input:focus{border-color:var(--blue);}
+    input::placeholder{color:rgba(160,160,184,.5);}
+    .form-error{color:#f87171;font-size:.8rem;margin-top:4px;display:none;}
+    .submit-btn{width:100%;margin-top:22px;padding:14px;border-radius:14px;
+      background:linear-gradient(135deg,var(--blue),#5068e2);color:var(--white);
+      font-size:1rem;font-weight:800;font-family:inherit;
+      box-shadow:0 6px 24px rgba(59,110,248,.4);transition:all .25s;}
+    .submit-btn:hover{transform:translateY(-1px);box-shadow:0 10px 32px rgba(59,110,248,.5);}
+    .submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+    .spinner{display:none;width:20px;height:20px;border:3px solid rgba(255,255,255,.3);
+      border-top-color:var(--white);border-radius:50%;animation:spin .7s linear infinite;margin:auto;}
+
+    /* ── Loading overlay ── */
+    .loading-overlay{position:fixed;inset:0;background:rgba(8,8,16,.95);z-index:600;
+      display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
+    .loading-overlay.show{display:flex;}
+    .loading-overlay p{color:var(--gray);font-size:.95rem;}
+    .big-spinner{width:48px;height:48px;border:4px solid rgba(59,110,248,.2);
+      border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;}
+
+    /* ── ANIMATIONS ── */
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .float-anim{animation:float 4s ease-in-out infinite;}
+
+    @media(max-width:640px){
+      nav{padding:12px 4%;}
+      .hero{min-height:78vh;padding:60px 4% 40px;}
+      .section{padding:56px 4%;}
+      .modal{padding:22px;}
+      footer{flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- CIRCUIT BG -->
+<div class="circuit-bg">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 200 H400 V400 H800 V600 H1200" stroke="#3b6ef8" stroke-width="1.5"/>
+    <path d="M200 0 V300 H600 V100 H1000 V500" stroke="#3b6ef8" stroke-width="1.5"/>
+    <path d="M100 800 V500 H500 V300 H900 V0" stroke="#3b6ef8" stroke-width="1"/>
+    <path d="M0 600 H300 V200 H700 V400 H1200" stroke="#5585ff" stroke-width="1"/>
+    <circle cx="400" cy="400" r="5" fill="#3b6ef8"/>
+    <circle cx="800" cy="600" r="5" fill="#3b6ef8"/>
+    <circle cx="600" cy="100" r="5" fill="#5585ff"/>
+    <circle cx="300" cy="200" r="5" fill="#3b6ef8"/>
+    <circle cx="700" cy="400" r="5" fill="#5585ff"/>
+    <circle cx="500" cy="300" r="4" fill="#6c5ce7"/>
+  </svg>
+</div>
+
+<!-- NAV -->
+<nav class="layer">
+  <div class="nav-logo">
+    <img src="/logo.png" alt="SubsBH" onerror="this.style.display='none'" />
+    <span>SubsBH</span>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    <button class="nav-cta" onclick="scrollToProducts()" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero layer">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-badge">
+    <span></span>
+    <span data-ar="متوفر الآن • تسليم فوري" data-en="Available Now • Instant Delivery">متوفر الآن • تسليم فوري</span>
+  </div>
+  <h1>
+    <span data-ar="اشتراكاتك الرقمية" data-en="Your Digital Subscriptions">اشتراكاتك الرقمية</span><br/>
+    <span class="gradient" data-ar="بأفضل الأسعار في البحرين" data-en="Best Prices in Bahrain">بأفضل الأسعار في البحرين</span>
+  </h1>
+  <p data-ar="احصل على أقوى الاشتراكات الرقمية العالمية بسعر مناسب، تسليم فوري وضمان كامل."
+     data-en="Get the world's top digital subscriptions at great prices. Instant delivery and full guarantee.">
+    احصل على أقوى الاشتراكات الرقمية العالمية بسعر مناسب، تسليم فوري وضمان كامل.
+  </p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="scrollToProducts()" data-ar="تصفح المنتجات" data-en="Browse Products">تصفح المنتجات</button>
+    <button class="btn-outline" onclick="scrollToContact()" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</button>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust-strip layer">
+  <div class="trust-item"><span class="ti-icon">⚡</span><div><strong data-ar="تسليم فوري" data-en="Instant Delivery">تسليم فوري</strong><em data-ar="خلال دقائق" data-en="Within minutes">خلال دقائق</em></div></div>
+  <div class="trust-item"><span class="ti-icon">🔒</span><div><strong data-ar="ضمان كامل" data-en="Full Guarantee">ضمان كامل</strong><em data-ar="أو استرداد المبلغ" data-en="Or money back">أو استرداد المبلغ</em></div></div>
+  <div class="trust-item"><span class="ti-icon">🇧🇭</span><div><strong data-ar="بحريني أصيل" data-en="Based in Bahrain">بحريني أصيل</strong><em data-ar="خدمة محلية موثوقة" data-en="Trusted local service">خدمة محلية موثوقة</em></div></div>
+  <div class="trust-item"><span class="ti-icon">💬</span><div><strong data-ar="دعم 24/7" data-en="24/7 Support">دعم 24/7</strong><em data-ar="واتساب وإنستغرام" data-en="WhatsApp & Instagram">واتساب وإنستغرام</em></div></div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section layer" id="products">
+  <div class="section-header">
+    <h2 data-ar="منتجاتنا الرقمية" data-en="Our Digital Products">منتجاتنا الرقمية</h2>
+    <p data-ar="اختر الاشتراك المناسب لك" data-en="Choose the right subscription for you">اختر الاشتراك المناسب لك</p>
+    <div class="section-line"></div>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Loaded via JS from API -->
+    <div style="grid-column:1/-1;text-align:center;color:var(--gray);padding:40px;">
+      <div class="big-spinner" style="margin:auto;border-top-color:var(--blue);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section layer" style="background:var(--bg2);">
+  <div class="section-header">
+    <h2 data-ar="كيف تطلب؟" data-en="How to Order?">كيف تطلب؟</h2>
+    <p data-ar="أربع خطوات بسيطة" data-en="Four simple steps">أربع خطوات بسيطة</p>
+    <div class="section-line"></div>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card"><div class="step-icon">🛒</div><div class="step-title" data-ar="اختر المنتج" data-en="Choose Product">اختر المنتج</div><div class="step-desc" data-ar="تصفح واختر اشتراكك" data-en="Browse and pick your subscription">تصفح واختر اشتراكك</div></div>
+    <div class="step-card"><div class="step-icon">📝</div><div class="step-title" data-ar="أدخل بياناتك" data-en="Enter Your Info">أدخل بياناتك</div><div class="step-desc" data-ar="اسمك ورقم هاتفك فقط" data-en="Just your name and phone">اسمك ورقم هاتفك فقط</div></div>
+    <div class="step-card"><div class="step-icon">💳</div><div class="step-title" data-ar="ادفع بـ BenefitPay" data-en="Pay via BenefitPay">ادفع بـ BenefitPay</div><div class="step-desc" data-ar="دفع آمن وفوري عبر BenefitPay" data-en="Secure instant payment via BenefitPay">دفع آمن وفوري عبر BenefitPay</div></div>
+    <div class="step-card"><div class="step-icon">⚡</div><div class="step-title" data-ar="استلم فورًا" data-en="Receive Instantly">استلم فورًا</div><div class="step-desc" data-ar="الاشتراك يُرسل لك فور الدفع" data-en="Subscription sent immediately after payment">الاشتراك يُرسل لك فور الدفع</div></div>
+  </div>
+</section>
+
+<!-- PAYMENT METHODS -->
+<section class="section payment-section layer" id="payment">
+  <div class="section-header">
+    <h2 data-ar="طرق الدفع" data-en="Payment Methods">طرق الدفع</h2>
+    <p data-ar="دفع آمن ومضمون" data-en="Safe and guaranteed payment">دفع آمن ومضمون</p>
+    <div class="section-line"></div>
+  </div>
+  <div class="payment-grid">
+    <div class="pay-card benefit"><div class="pay-icon">🔴</div><div class="pay-name">BenefitPay</div><div class="pay-sub" data-ar="الدفع الإلكتروني البحريني" data-en="Bahrain Electronic Payment">الدفع الإلكتروني البحريني</div></div>
+    <div class="pay-card"><div class="pay-icon">🏦</div><div class="pay-name" data-ar="تحويل بنكي" data-en="Bank Transfer">تحويل بنكي</div><div class="pay-sub" data-ar="جميع البنوك البحرينية" data-en="All Bahraini Banks">جميع البنوك البحرينية</div></div>
+    <div class="pay-card"><div class="pay-icon">💵</div><div class="pay-name" data-ar="كاش" data-en="Cash">كاش</div><div class="pay-sub" data-ar="عند الاستلام بالتنسيق" data-en="On delivery by arrangement">عند الاستلام بالتنسيق</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section layer" id="contact">
+  <h2 data-ar="جاهز للطلب؟ تواصل معنا!" data-en="Ready to Order? Contact Us!">جاهز للطلب؟ تواصل معنا!</h2>
+  <p data-ar="فريقنا متواجد لمساعدتك في أي وقت" data-en="Our team is available to help you anytime">فريقنا متواجد لمساعدتك في أي وقت</p>
+  <div class="cta-btns">
+    <a class="btn-wa" id="waBtn" href="https://wa.me/97338135242" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">تواصل عبر واتساب</span>
+    </a>
+    <a class="btn-outline" href="https://instagram.com/subs_bh" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:13px 28px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      <span>@subs_bh</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="layer">
+  <div class="footer-logo">
+    <img src="/logo.png" alt="SubsBH" onerror="this.style.display='none'" />
+    <span>SubsBH</span>
+  </div>
+  <p data-ar="© 2025 SubsBH – جميع الحقوق محفوظة" data-en="© 2025 SubsBH – All Rights Reserved">© 2025 SubsBH – جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- FLOAT WA -->
+<button class="wa-float" onclick="window.open('https://wa.me/97338135242','_blank')" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 data-ar="إتمام الطلب" data-en="Complete Order">إتمام الطلب</h2>
+    <p class="modal-sub" data-ar="أدخل بياناتك للمتابعة للدفع عبر BenefitPay" data-en="Enter your details to proceed to BenefitPay payment">أدخل بياناتك للمتابعة للدفع عبر BenefitPay</p>
+
+    <div class="selected-product-info">
+      <span class="spi-name" id="spiName">–</span>
+      <span class="spi-price" id="spiPrice">–</span>
+    </div>
+
+    <form id="checkoutForm" onsubmit="submitOrder(event)">
+      <label data-ar="الاسم الكامل *" data-en="Full Name *">الاسم الكامل *</label>
+      <input type="text" id="custName" placeholder="محمد أحمد" required />
+      <span class="form-error" id="nameErr"></span>
+
+      <label data-ar="رقم الهاتف (البحرين) *" data-en="Phone Number (Bahrain) *">رقم الهاتف (البحرين) *</label>
+      <input type="tel" id="custPhone" placeholder="3XXXXXXX" required />
+      <span class="form-error" id="phoneErr"></span>
+
+      <label data-ar="البريد الإلكتروني (اختياري)" data-en="Email (optional)">البريد الإلكتروني (اختياري)</label>
+      <input type="email" id="custEmail" placeholder="example@email.com" />
+
+      <button class="submit-btn" type="submit" id="submitBtn">
+        <span id="submitText" data-ar="الدفع عبر BenefitPay →" data-en="Pay via BenefitPay →">الدفع عبر BenefitPay →</span>
+        <div class="spinner" id="submitSpinner"></div>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- LOADING OVERLAY (redirecting to BenefitPay) -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="big-spinner"></div>
+  <p data-ar="جاري التوجيه لـ BenefitPay..." data-en="Redirecting to BenefitPay...">جاري التوجيه لـ BenefitPay...</p>
+</div>
+
+<script>
+  let currentLang = 'ar';
+  let selectedProduct = null;
+
+  // ── Load products from API ─────────────────────────────────
+  async function loadProducts() {
+    try {
+      const res = await fetch('/api/products');
+      const products = await res.json();
+      renderProducts(products);
+    } catch {
+      document.getElementById('productsGrid').innerHTML =
+        '<div style="grid-column:1/-1;text-align:center;color:var(--gray);padding:40px;">تعذر تحميل المنتجات. يرجى المحاولة لاحقاً.</div>';
+    }
+  }
+
+  function renderProducts(products) {
+    const grid = document.getElementById('productsGrid');
+    if (!products.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--gray);padding:40px;">لا توجد منتجات متاحة حالياً.</div>';
+      return;
+    }
+    grid.innerHTML = products.map(p => {
+      const name     = currentLang === 'ar' ? p.nameAr : p.nameEn;
+      const desc     = currentLang === 'ar' ? p.descAr : p.descEn;
+      const dur      = currentLang === 'ar' ? p.duration : p.durationEn;
+      const badge    = currentLang === 'ar' ? p.badge : p.badgeEn;
+      const bgStyle  = p.bgGradient ? `background:${p.bgGradient}` : '';
+      return `
+        <div class="product-card ${p.featured ? 'featured' : ''}">
+          ${badge ? `<div class="featured-badge">${badge}</div>` : ''}
+          <div class="card-img-wrap">
+            <div class="icon-circle float-anim" style="${bgStyle}">
+              ${p.imageUrl
+                ? `<img src="${p.imageUrl}" alt="${name}" />`
+                : `<span style="font-size:2.5rem">${p.icon || '📦'}</span>`}
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-service">${p.service || ''}</div>
+            <div class="card-title">${name}</div>
+            <div class="card-desc">${desc || ''}</div>
+            <div class="card-meta">
+              <span class="meta-tag">⚡ ${currentLang === 'ar' ? 'تسليم فوري' : 'Instant'}</span>
+              ${dur ? `<span class="meta-tag">📅 ${dur}</span>` : ''}
+            </div>
+            <div class="card-price">
+              <span class="price-amount">${p.price.toFixed(3)}</span>
+              <span class="price-currency">BD</span>
+            </div>
+            <button class="card-btn" onclick="openCheckout('${p._id}', '${name}', ${p.price})">
+              ${currentLang === 'ar' ? 'اطلب الآن' : 'Order Now'}
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ── Checkout Modal ─────────────────────────────────────────
+  function openCheckout(productId, productName, price) {
+    selectedProduct = { id: productId, name: productName, price };
+    document.getElementById('spiName').textContent = productName;
+    document.getElementById('spiPrice').textContent = price.toFixed(3) + ' BD';
+    document.getElementById('checkoutModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('checkoutModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('checkoutModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ── Submit Order ───────────────────────────────────────────
+  async function submitOrder(e) {
+    e.preventDefault();
+    const name  = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+
+    // Validate
+    let valid = true;
+    if (!name) { showErr('nameErr', currentLang === 'ar' ? 'الاسم مطلوب' : 'Name required'); valid = false; }
+    else hideErr('nameErr');
+    if (!phone || phone.length < 7) { showErr('phoneErr', currentLang === 'ar' ? 'رقم الهاتف مطلوب' : 'Valid phone required'); valid = false; }
+    else hideErr('phoneErr');
+    if (!valid) return;
+
+    setLoading(true);
+    try {
+      // 1. Create order
+      const orderRes = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customerName: name, customerPhone: phone, customerEmail: email, productId: selectedProduct.id }),
+      });
+      const orderData = await orderRes.json();
+      if (!orderRes.ok) throw new Error(orderData.error || 'Order failed');
+
+      // 2. Initiate payment
+      const payRes = await fetch('/api/payment/initiate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: orderData.orderId }),
+      });
+      const payData = await payRes.json();
+      if (!payRes.ok) throw new Error(payData.error || 'Payment initiation failed');
+
+      // 3. Redirect to BenefitPay
+      closeModal();
+      document.getElementById('loadingOverlay').classList.add('show');
+      setTimeout(() => { window.location.href = payData.redirectUrl; }, 800);
+
+    } catch (err) {
+      setLoading(false);
+      alert(currentLang === 'ar' ? 'حدث خطأ: ' + err.message : 'Error: ' + err.message);
+    }
+  }
+
+  function setLoading(on) {
+    document.getElementById('submitBtn').disabled = on;
+    document.getElementById('submitText').style.display = on ? 'none' : '';
+    document.getElementById('submitSpinner').style.display = on ? 'block' : 'none';
+  }
+
+  function showErr(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.style.display = 'block'; }
+  function hideErr(id) { document.getElementById(id).style.display = 'none'; }
+
+  // ── Language toggle ────────────────────────────────────────
+  function toggleLang() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    const html = document.documentElement;
+    if (currentLang === 'en') {
+      html.setAttribute('lang', 'en'); html.setAttribute('dir', 'ltr');
+      document.body.classList.add('en');
+      document.getElementById('langBtn').textContent = 'AR';
+    } else {
+      html.setAttribute('lang', 'ar'); html.setAttribute('dir', 'rtl');
+      document.body.classList.remove('en');
+      document.getElementById('langBtn').textContent = 'EN';
+    }
+    document.querySelectorAll('[data-ar]').forEach(el => {
+      el.textContent = el.getAttribute(`data-${currentLang}`);
+    });
+    loadProducts(); // re-render in new language
+  }
+
+  function scrollToProducts() { document.getElementById('products').scrollIntoView({ behavior: 'smooth' }); }
+  function scrollToContact()  { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+
+  // ── Init ───────────────────────────────────────────────────
+  loadProducts();
+</script>
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubsBH – اشتراكات رقمية</title>
+  <meta name="description" content="SubsBH – أفضل الاشتراكات الرقمية في البحرين. Gemini Pro, ChatGPT Pro, Canva Pro وأكثر." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #080810;
+      --bg2:       #0d0d1a;
+      --card:      #111120;
+      --card2:     #161628;
+      --blue:      #3b6ef8;
+      --blue2:     #5585ff;
+      --blue-glow: rgba(59,110,248,.35);
+      --purple:    #6c5ce7;
+      --teal:      #00cec9;
+      --white:     #ffffff;
+      --gray:      #a0a0b8;
+      --border:    rgba(59,110,248,.2);
+      --radius:    18px;
+      --font-ar:   'Cairo', sans-serif;
+      --font-en:   'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-ar);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body.en { font-family: var(--font-en); direction: ltr; }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* ── CIRCUIT BACKGROUND ───────────────────────────────────── */
+    .circuit-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .circuit-bg svg { width: 100%; height: 100%; opacity: .06; }
+
+    /* ── NOISE OVERLAY ────────────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .025;
+    }
+
+    /* everything above bg layers */
+    .layer { position: relative; z-index: 2; }
+
+    /* ── NAV ──────────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 5%;
+      background: rgba(8,8,16,.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo img { width: 38px; height: 38px; }
+    .nav-logo span { font-size: 1.25rem; font-weight: 800; letter-spacing: -.3px; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+
+    .lang-btn {
+      padding: 7px 18px; border-radius: 50px;
+      border: 1.5px solid var(--border);
+      color: var(--gray); font-size: .85rem; font-weight: 600;
+      transition: all .25s;
+      font-family: inherit;
+    }
+    .lang-btn:hover { border-color: var(--blue); color: var(--white); }
+
+    .nav-cta {
+      padding: 9px 22px; border-radius: 50px;
+      background: var(--blue); color: var(--white);
+      font-size: .85rem; font-weight: 700;
+      box-shadow: 0 0 20px var(--blue-glow);
+      transition: all .25s; font-family: inherit;
+    }
+    .nav-cta:hover { background: var(--blue2); transform: translateY(-1px); }
+
+    /* ── HERO ─────────────────────────────────────────────────── */
+    .hero {
+      min-height: 90vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 80px 5% 60px;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 20px; border-radius: 50px;
+      border: 1px solid var(--border);
+      background: rgba(59,110,248,.08);
+      font-size: .8rem; font-weight: 600; color: var(--blue2);
+      margin-bottom: 28px;
+    }
+    .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); animation: pulse 1.8s infinite; }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 900; line-height: 1.15;
+      max-width: 800px; margin-bottom: 20px;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--blue2) 0%, var(--purple) 50%, var(--teal) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: var(--gray);
+      max-width: 560px; margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      padding: 14px 36px; border-radius: 50px;
+      background: var(--blue); color: var(--white);
+      font-size: 1rem; font-weight: 700; font-family: inherit;
+      box-shadow: 0 0 30px var(--blue-glow);
+      transition: all .25s;
+    }
+    .btn-primary:hover { background: var(--blue2); transform: translateY(-2px); box-shadow: 0 0 45px var(--blue-glow); }
+    .btn-outline {
+      padding: 14px 36px; border-radius: 50px;
+      border: 1.5px solid var(--border); color: var(--white);
+      font-size: 1rem; font-weight: 600; font-family: inherit;
+      transition: all .25s;
+    }
+    .btn-outline:hover { border-color: var(--blue); background: rgba(59,110,248,.1); }
+
+    /* glow orbs */
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: -1;
+    }
+    .orb-1 { width: 400px; height: 400px; background: rgba(59,110,248,.18); top: -100px; right: -100px; }
+    .orb-2 { width: 300px; height: 300px; background: rgba(108,92,231,.12); bottom: 0; left: -80px; }
+
+    /* ── SECTION HEADERS ──────────────────────────────────────── */
+    .section { padding: 80px 5%; }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-header h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 12px; }
+    .section-header p { color: var(--gray); font-size: 1.05rem; max-width: 540px; margin: auto; }
+    .section-line {
+      width: 60px; height: 4px; border-radius: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      margin: 14px auto 0;
+    }
+
+    /* ── PRODUCTS GRID ────────────────────────────────────────── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px; max-width: 1100px; margin: auto;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(59,110,248,.18);
+      border-color: rgba(59,110,248,.45);
+    }
+    .product-card.featured {
+      border-color: rgba(59,110,248,.5);
+      box-shadow: 0 0 30px rgba(59,110,248,.12);
+    }
+    .featured-badge {
+      position: absolute; top: 16px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: var(--white); font-size: .7rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 50px;
+    }
+    html[dir="rtl"] .featured-badge { right: 16px; }
+    html[dir="ltr"] .featured-badge { left: 16px; }
+
+    .card-img-wrap {
+      background: linear-gradient(135deg, #0d0d24 0%, #111130 100%);
+      display: flex; align-items: center; justify-content: center;
+      height: 200px; position: relative; overflow: hidden;
+    }
+    .card-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(59,110,248,.08) 0%, transparent 70%);
+    }
+    .card-img-wrap img { width: 100px; height: 100px; object-fit: contain; border-radius: 50%; z-index: 1; }
+    .card-img-wrap .icon-circle {
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; z-index: 1;
+    }
+
+    .card-body { padding: 22px; }
+    .card-service {
+      font-size: .75rem; font-weight: 700; color: var(--blue2);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+    }
+    .card-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+    .card-desc { font-size: .88rem; color: var(--gray); margin-bottom: 18px; }
+
+    .card-meta {
+      display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .meta-tag {
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(59,110,248,.1); border: 1px solid rgba(59,110,248,.2);
+      border-radius: 50px; padding: 4px 12px;
+      font-size: .78rem; color: var(--blue2); font-weight: 600;
+    }
+
+    .card-price {
+      display: flex; align-items: baseline; gap: 6px; margin-bottom: 18px;
+    }
+    .price-amount { font-size: 1.9rem; font-weight: 900; color: var(--white); }
+    .price-currency { font-size: 1rem; font-weight: 700; color: var(--blue2); }
+
+    .card-btn {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, var(--blue) 0%, #5068e2 100%);
+      color: var(--white); font-size: .95rem; font-weight: 700;
+      border-radius: 12px; font-family: inherit;
+      box-shadow: 0 4px 20px rgba(59,110,248,.3);
+      transition: all .25s; border: none;
+    }
+    .card-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(59,110,248,.45); }
+
+    /* ── HOW IT WORKS ─────────────────────────────────────────── */
+    .steps-wrap { max-width: 900px; margin: auto; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;
+    }
+    .step-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 22px; text-align: center;
+      transition: transform .3s;
+    }
+    .step-card:hover { transform: translateY(-4px); border-color: rgba(59,110,248,.4); }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 900; margin: 0 auto 16px;
+    }
+    .step-icon { font-size: 2rem; margin-bottom: 14px; }
+    .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .step-desc { font-size: .85rem; color: var(--gray); }
+
+    /* ── PAYMENT ──────────────────────────────────────────────── */
+    .payment-section { background: var(--bg2); }
+    .payment-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px; max-width: 900px; margin: auto;
+    }
+    .pay-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 20px; text-align: center;
+      transition: all .25s;
+    }
+    .pay-card:hover { border-color: rgba(59,110,248,.4); transform: translateY(-3px); }
+    .pay-icon { font-size: 2.8rem; margin-bottom: 12px; }
+    .pay-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .pay-sub { font-size: .82rem; color: var(--gray); }
+
+    /* BenefitPay special */
+    .pay-card.benefit {
+      border-color: rgba(255,59,59,.3);
+      background: linear-gradient(135deg, #1a0d0d 0%, var(--card) 100%);
+    }
+    .pay-card.benefit:hover { border-color: rgba(255,59,59,.6); }
+
+    /* ── CONTACT / CTA ────────────────────────────────────────── */
+    .cta-section {
+      text-align: center; padding: 80px 5%;
+      background: linear-gradient(135deg, rgba(59,110,248,.08) 0%, rgba(108,92,231,.05) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cta-section h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; margin-bottom: 14px; }
+    .cta-section p { color: var(--gray); font-size: 1rem; max-width: 500px; margin: 0 auto 36px; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px; border-radius: 50px;
+      background: #25D366; color: var(--white);
+      font-size: 1rem; font-weight: 700; font-family: inherit;
+      transition: all .25s; box-shadow: 0 0 25px rgba(37,211,102,.3);
+    }
+    .btn-wa:hover { background: #20bd5a; transform: translateY(-2px); }
+
+    /* ── TRUST BADGES ─────────────────────────────────────────── */
+    .trust-strip {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      padding: 40px 5%; border-bottom: 1px solid var(--border);
+    }
+    .trust-item { display: flex; align-items: center; gap: 10px; }
+    .trust-item span:first-child { font-size: 1.5rem; }
+    .trust-item strong { font-size: .9rem; }
+    .trust-item em { font-size: .78rem; color: var(--gray); font-style: normal; display: block; }
+
+    /* ── FOOTER ───────────────────────────────────────────────── */
+    footer {
+      padding: 40px 5%; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; }
+    .footer-logo img { width: 32px; }
+    .footer-logo span { font-size: 1.1rem; font-weight: 800; }
+    footer p { color: var(--gray); font-size: .82rem; }
+
+    /* ── FLOAT WA BTN ─────────────────────────────────────────── */
+    .wa-float {
+      position: fixed; bottom: 28px; z-index: 200;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 25px rgba(37,211,102,.5);
+      transition: transform .3s;
+      border: none;
+    }
+    html[dir="rtl"] .wa-float { left: 28px; }
+    html[dir="ltr"] .wa-float { right: 28px; }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ── ANIMATIONS ───────────────────────────────────────────── */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.8); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      nav { padding: 12px 4%; }
+      .hero { min-height: 80vh; padding: 60px 4% 40px; }
+      .section { padding: 60px 4%; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CIRCUIT BG -->
+<div class="circuit-bg">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 200 H400 V400 H800 V600 H1200" stroke="#3b6ef8" stroke-width="1.5"/>
+    <path d="M200 0 V300 H600 V100 H1000 V500" stroke="#3b6ef8" stroke-width="1.5"/>
+    <path d="M100 800 V500 H500 V300 H900 V0" stroke="#3b6ef8" stroke-width="1"/>
+    <path d="M0 600 H300 V200 H700 V400 H1200" stroke="#5585ff" stroke-width="1"/>
+    <circle cx="400" cy="400" r="5" fill="#3b6ef8"/>
+    <circle cx="800" cy="600" r="5" fill="#3b6ef8"/>
+    <circle cx="600" cy="100" r="5" fill="#5585ff"/>
+    <circle cx="300" cy="200" r="5" fill="#3b6ef8"/>
+    <circle cx="700" cy="400" r="5" fill="#5585ff"/>
+    <circle cx="900" cy="0" r="5" fill="#3b6ef8"/>
+    <circle cx="500" cy="300" r="4" fill="#6c5ce7"/>
+    <circle cx="200" cy="500" r="4" fill="#6c5ce7"/>
+  </svg>
+</div>
+
+<!-- NAV -->
+<nav class="layer">
+  <div class="nav-logo">
+    <img src="logo.png" alt="SubsBH Logo" onerror="this.style.display='none'" />
+    <span>SubsBH</span>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    <button class="nav-cta" onclick="scrollToProducts()" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero layer">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-badge">
+    <span></span>
+    <span data-ar="متوفر الآن • تسليم فوري" data-en="Available Now • Instant Delivery">متوفر الآن • تسليم فوري</span>
+  </div>
+
+  <h1>
+    <span data-ar="اشتراكاتك الرقمية" data-en="Your Digital Subscriptions">اشتراكاتك الرقمية</span><br />
+    <span class="gradient" data-ar="بأفضل الأسعار في البحرين" data-en="At the Best Prices in Bahrain">بأفضل الأسعار في البحرين</span>
+  </h1>
+
+  <p data-ar="احصل على أقوى الاشتراكات الرقمية العالمية بسعر مناسب، تسليم فوري وضمان كامل."
+     data-en="Get the most powerful global digital subscriptions at great prices. Instant delivery and full guarantee.">
+    احصل على أقوى الاشتراكات الرقمية العالمية بسعر مناسب، تسليم فوري وضمان كامل.
+  </p>
+
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="scrollToProducts()" data-ar="تصفح المنتجات" data-en="Browse Products">تصفح المنتجات</button>
+    <button class="btn-outline" onclick="scrollToContact()" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</button>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip layer">
+  <div class="trust-item">
+    <span>⚡</span>
+    <div>
+      <strong data-ar="تسليم فوري" data-en="Instant Delivery">تسليم فوري</strong>
+      <em data-ar="خلال دقائق" data-en="Within minutes">خلال دقائق</em>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span>🔒</span>
+    <div>
+      <strong data-ar="ضمان كامل" data-en="Full Guarantee">ضمان كامل</strong>
+      <em data-ar="أو استرداد المبلغ" data-en="Or money back">أو استرداد المبلغ</em>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span>🇧🇭</span>
+    <div>
+      <strong data-ar="بحريني أصيل" data-en="Based in Bahrain">بحريني أصيل</strong>
+      <em data-ar="خدمة محلية موثوقة" data-en="Trusted local service">خدمة محلية موثوقة</em>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span>💬</span>
+    <div>
+      <strong data-ar="دعم على مدار الساعة" data-en="24/7 Support">دعم على مدار الساعة</strong>
+      <em data-ar="واتساب وإنستغرام" data-en="WhatsApp & Instagram">واتساب وإنستغرام</em>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section layer" id="products">
+  <div class="section-header">
+    <h2 data-ar="منتجاتنا الرقمية" data-en="Our Digital Products">منتجاتنا الرقمية</h2>
+    <p data-ar="اختر الاشتراك المناسب لك من أفضل الخدمات الرقمية العالمية"
+       data-en="Choose the right subscription from the world's best digital services">
+      اختر الاشتراك المناسب لك من أفضل الخدمات الرقمية العالمية
+    </p>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Gemini Pro -->
+    <div class="product-card featured">
+      <div class="featured-badge" data-ar="الأكثر طلبًا" data-en="Most Popular">الأكثر طلبًا</div>
+      <div class="card-img-wrap">
+        <div class="icon-circle float-anim" style="background: radial-gradient(135deg,#1a237e,#0d0d22);">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Google_Gemini_logo.svg/200px-Google_Gemini_logo.svg.png"
+               alt="Gemini" style="width:70px;height:70px;border-radius:0;" />
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-service">Google</div>
+        <div class="card-title">Gemini Pro</div>
+        <div class="card-desc" data-ar="ذكاء Google بين يديك – استمتع بأقوى نماذج الذكاء الاصطناعي"
+             data-en="Google's AI at your fingertips – enjoy the most powerful AI models">
+          ذكاء Google بين يديك – استمتع بأقوى نماذج الذكاء الاصطناعي
+        </div>
+        <div class="card-meta">
+          <span class="meta-tag">⚡ <span data-ar="تسليم فوري" data-en="Instant">تسليم فوري</span></span>
+          <span class="meta-tag">📅 <span data-ar="12 شهر" data-en="12 Months">12 شهر</span></span>
+        </div>
+        <div class="card-price">
+          <span class="price-amount">7.500</span>
+          <span class="price-currency">BD</span>
+        </div>
+        <button class="card-btn" onclick="orderProduct('Gemini Pro')" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+      </div>
+    </div>
+
+    <!-- ChatGPT Pro -->
+    <div class="product-card">
+      <div class="card-img-wrap">
+        <div class="icon-circle float-anim" style="background:#000;animation-delay:.5s;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/ChatGPT_logo.svg/200px-ChatGPT_logo.svg.png"
+               alt="ChatGPT" style="width:70px;height:70px;border-radius:0;" />
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-service">OpenAI</div>
+        <div class="card-title">ChatGPT Pro</div>
+        <div class="card-desc" data-ar="الذكاء الاصطناعي بين يديك – GPT-4o وأحدث النماذج"
+             data-en="AI at your fingertips – GPT-4o and the latest models">
+          الذكاء الاصطناعي بين يديك – GPT-4o وأحدث النماذج
+        </div>
+        <div class="card-meta">
+          <span class="meta-tag">⚡ <span data-ar="تسليم فوري" data-en="Instant">تسليم فوري</span></span>
+          <span class="meta-tag">📅 <span data-ar="شهر كامل" data-en="1 Month">شهر كامل</span></span>
+        </div>
+        <div class="card-price">
+          <span class="price-amount">2.500</span>
+          <span class="price-currency">BD</span>
+        </div>
+        <button class="card-btn" onclick="orderProduct('ChatGPT Pro')" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+      </div>
+    </div>
+
+    <!-- Canva Pro -->
+    <div class="product-card">
+      <div class="card-img-wrap">
+        <div class="icon-circle float-anim" style="background: radial-gradient(135deg,#8B5CF6,#06B6D4);animation-delay:1s;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Canva_Logo.svg/200px-Canva_Logo.svg.png"
+               alt="Canva" style="width:75px;height:75px;border-radius:0;" />
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-service">Canva</div>
+        <div class="card-title">Canva Pro</div>
+        <div class="card-desc" data-ar="صمم بدون حدود – قوالب احترافية وأدوات تصميم لا نهاية لها"
+             data-en="Design without limits – professional templates and endless design tools">
+          صمم بدون حدود – قوالب احترافية وأدوات تصميم لا نهاية لها
+        </div>
+        <div class="card-meta">
+          <span class="meta-tag">⚡ <span data-ar="تسليم فوري" data-en="Instant">تسليم فوري</span></span>
+          <span class="meta-tag">♾️ <span data-ar="مدى الحياة" data-en="Lifetime">مدى الحياة</span></span>
+        </div>
+        <div class="card-price">
+          <span class="price-amount">1.900</span>
+          <span class="price-currency">BD</span>
+        </div>
+        <button class="card-btn" onclick="orderProduct('Canva Pro')" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section layer" style="background: var(--bg2);">
+  <div class="steps-wrap">
+    <div class="section-header">
+      <h2 data-ar="كيف تطلب؟" data-en="How to Order?">كيف تطلب؟</h2>
+      <p data-ar="عملية بسيطة من 4 خطوات فقط" data-en="A simple 4-step process">عملية بسيطة من 4 خطوات فقط</p>
+      <div class="section-line"></div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">🛒</div>
+        <div class="step-title" data-ar="اختر المنتج" data-en="Choose Product">اختر المنتج</div>
+        <div class="step-desc" data-ar="تصفح منتجاتنا واختر الاشتراك المناسب لك"
+             data-en="Browse our products and choose the right subscription">تصفح منتجاتنا واختر الاشتراك المناسب لك</div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">💬</div>
+        <div class="step-title" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</div>
+        <div class="step-desc" data-ar="أرسل لنا رسالة على واتساب أو إنستغرام"
+             data-en="Send us a message on WhatsApp or Instagram">أرسل لنا رسالة على واتساب أو إنستغرام</div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">💳</div>
+        <div class="step-title" data-ar="ادفع بأمان" data-en="Pay Securely">ادفع بأمان</div>
+        <div class="step-desc" data-ar="ادفع عبر BenefitPay أو التحويل البنكي"
+             data-en="Pay via BenefitPay or bank transfer">ادفع عبر BenefitPay أو التحويل البنكي</div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">⚡</div>
+        <div class="step-title" data-ar="استلم فورًا" data-en="Receive Instantly">استلم فورًا</div>
+        <div class="step-desc" data-ar="يُرسل الاشتراك فور تأكيد الدفع مباشرة"
+             data-en="Subscription sent immediately after payment confirmation">يُرسل الاشتراك فور تأكيد الدفع مباشرة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT METHODS -->
+<section class="section payment-section layer" id="payment">
+  <div class="section-header">
+    <h2 data-ar="طرق الدفع" data-en="Payment Methods">طرق الدفع</h2>
+    <p data-ar="ندعم أبرز طرق الدفع في البحرين والخليج"
+       data-en="We support the most popular payment methods in Bahrain and the Gulf">
+      ندعم أبرز طرق الدفع في البحرين والخليج
+    </p>
+    <div class="section-line"></div>
+  </div>
+  <div class="payment-grid">
+
+    <div class="pay-card benefit">
+      <div class="pay-icon">🔴</div>
+      <div class="pay-name">BenefitPay</div>
+      <div class="pay-sub" data-ar="الدفع الإلكتروني البحريني" data-en="Bahrain Electronic Payment">الدفع الإلكتروني البحريني</div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-icon">🏦</div>
+      <div class="pay-name" data-ar="تحويل بنكي" data-en="Bank Transfer">تحويل بنكي</div>
+      <div class="pay-sub" data-ar="جميع البنوك البحرينية" data-en="All Bahraini Banks">جميع البنوك البحرينية</div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-icon">💵</div>
+      <div class="pay-name" data-ar="كاش" data-en="Cash">كاش</div>
+      <div class="pay-sub" data-ar="عند الاستلام (بالتنسيق)" data-en="On delivery (by arrangement)">عند الاستلام (بالتنسيق)</div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-icon">📱</div>
+      <div class="pay-name">CliQ / FAWRI</div>
+      <div class="pay-sub" data-ar="الدفع السريع الخليجي" data-en="Gulf Fast Payment">الدفع السريع الخليجي</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section layer" id="contact">
+  <h2 data-ar="جاهز للطلب؟ تواصل معنا الآن!" data-en="Ready to Order? Contact Us Now!">جاهز للطلب؟ تواصل معنا الآن!</h2>
+  <p data-ar="فريقنا متواجد لمساعدتك في أي وقت. أرسل رسالة وسنرد فورًا."
+     data-en="Our team is available to help you anytime. Send a message and we'll reply instantly.">
+    فريقنا متواجد لمساعدتك في أي وقت. أرسل رسالة وسنرد فورًا.
+  </p>
+  <div class="cta-btns">
+    <a class="btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">تواصل عبر واتساب</span>
+    </a>
+    <a class="btn-outline" id="igBtn" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      <span data-ar="إنستغرام" data-en="Instagram">إنستغرام</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="layer">
+  <div class="footer-logo">
+    <img src="logo.png" alt="SubsBH" onerror="this.style.display='none'" />
+    <span>SubsBH</span>
+  </div>
+  <p data-ar="© 2025 SubsBH – جميع الحقوق محفوظة" data-en="© 2025 SubsBH – All Rights Reserved">© 2025 SubsBH – جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- FLOAT WA BTN -->
+<button class="wa-float" id="waFloat" onclick="openWA()" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<script>
+  /* ── CONFIG – عدّل هنا رقم الواتساب والإنستغرام ── */
+  const CONFIG = {
+    whatsapp: '97300000000',   // ← ضع رقمك مع رمز البلد بدون +
+    instagram: 'subsbh',       // ← اسم مستخدم الإنستغرام
+    defaultMsg_ar: 'مرحبا، أريد الاستفسار عن ',
+    defaultMsg_en: 'Hello, I want to inquire about ',
+  };
+
+  let currentLang = 'ar';
+
+  function getWAUrl(msg) {
+    return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function openWA() {
+    window.open(getWAUrl(currentLang === 'ar' ? 'مرحبا، أريد الاستفسار' : 'Hello, I want to inquire'), '_blank');
+  }
+
+  function orderProduct(name) {
+    const msg = currentLang === 'ar'
+      ? CONFIG.defaultMsg_ar + name
+      : CONFIG.defaultMsg_en + name;
+    window.open(getWAUrl(msg), '_blank');
+  }
+
+  function scrollToProducts() {
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  }
+  function scrollToContact() {
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    const html = document.documentElement;
+    const body = document.body;
+
+    if (currentLang === 'en') {
+      html.setAttribute('lang', 'en');
+      html.setAttribute('dir', 'ltr');
+      body.classList.add('en');
+      document.getElementById('langBtn').textContent = 'AR';
+    } else {
+      html.setAttribute('lang', 'ar');
+      html.setAttribute('dir', 'rtl');
+      body.classList.remove('en');
+      document.getElementById('langBtn').textContent = 'EN';
+    }
+
+    // update all translatable elements
+    document.querySelectorAll('[data-ar]').forEach(el => {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = el.getAttribute(`data-${currentLang}`);
+      } else {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      }
+    });
+  }
+
+  // Wire up social links after config
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('waBtn').href = getWAUrl('مرحبا، أريد الاستفسار عن اشتراكاتكم');
+    document.getElementById('igBtn').href = `https://instagram.com/${CONFIG.instagram}`;
+  });
+</script>
+</body>
+</html>

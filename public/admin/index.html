@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Dashboard – SubsBH Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --bg:#080810;--bg2:#0d0d1a;--card:#111120;--card2:#161628;
+      --blue:#3b6ef8;--blue2:#5585ff;--blue-glow:rgba(59,110,248,.3);
+      --purple:#6c5ce7;--white:#fff;--gray:#a0a0b8;--border:rgba(59,110,248,.2);
+      --green:#4ade80;--yellow:#fbbf24;--red:#f87171;
+    }
+    body{background:var(--bg);color:var(--white);font-family:'Cairo',sans-serif;min-height:100vh;}
+    a{text-decoration:none;color:inherit;}
+    button{cursor:pointer;border:none;background:none;font-family:inherit;}
+
+    /* SIDEBAR */
+    .sidebar{position:fixed;top:0;right:0;width:240px;height:100vh;background:var(--bg2);
+      border-left:1px solid var(--border);padding:24px 0;z-index:50;
+      display:flex;flex-direction:column;}
+    .sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 24px;
+      border-bottom:1px solid var(--border);}
+    .sidebar-logo span:first-child{font-size:1.4rem;}
+    .sidebar-logo span:last-child{font-size:1.05rem;font-weight:900;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;
+      font-size:.92rem;font-weight:600;color:var(--gray);cursor:pointer;transition:all .2s;border:none;background:none;width:100%;}
+    .nav-item:hover,.nav-item.active{color:var(--white);background:rgba(59,110,248,.1);}
+    .nav-item .ni-icon{font-size:1.1rem;width:22px;}
+    .sidebar-bottom{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border);}
+    .logout-btn{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--red);
+      font-weight:600;padding:10px 0;background:none;border:none;cursor:pointer;font-family:'Cairo',sans-serif;}
+
+    /* MAIN */
+    .main{margin-right:240px;padding:28px 28px 60px;}
+
+    /* TOP BAR */
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+    .topbar h1{font-size:1.4rem;font-weight:800;}
+    .topbar-actions{display:flex;gap:10px;}
+    .btn-sm{padding:8px 18px;border-radius:50px;font-size:.82rem;font-weight:700;
+      font-family:'Cairo',sans-serif;transition:all .2s;cursor:pointer;}
+    .btn-blue{background:var(--blue);color:var(--white);border:none;box-shadow:0 0 15px var(--blue-glow);}
+    .btn-blue:hover{background:var(--blue2);}
+    .btn-outline{border:1.5px solid var(--border);color:var(--white);background:none;}
+    .btn-outline:hover{border-color:var(--blue);}
+
+    /* STATS */
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-bottom:28px;}
+    .stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;}
+    .stat-label{font-size:.78rem;color:var(--gray);font-weight:600;margin-bottom:8px;}
+    .stat-value{font-size:1.8rem;font-weight:900;}
+    .stat-icon{font-size:1.5rem;margin-bottom:8px;}
+    .stat-green{color:var(--green);}
+    .stat-yellow{color:var(--yellow);}
+    .stat-blue{color:var(--blue2);}
+
+    /* TABLES & CARDS */
+    .section-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:24px;}
+    .section-head{padding:16px 20px;border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;}
+    .section-head h2{font-size:1rem;font-weight:800;}
+    .filter-row{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border);}
+    select,input[type="text"]{padding:8px 14px;background:#0d0d1e;border:1.5px solid var(--border);
+      border-radius:10px;color:var(--white);font-size:.83rem;font-family:'Cairo',sans-serif;outline:none;}
+    select:focus,input[type="text"]:focus{border-color:var(--blue);}
+    table{width:100%;border-collapse:collapse;}
+    th{padding:12px 16px;text-align:right;font-size:.78rem;font-weight:700;color:var(--gray);
+      border-bottom:1px solid var(--border);background:rgba(255,255,255,.02);}
+    td{padding:12px 16px;font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.05);}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:rgba(59,110,248,.04);}
+    .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:50px;font-size:.75rem;font-weight:700;}
+    .badge-paid{background:rgba(74,222,128,.12);color:var(--green);border:1px solid rgba(74,222,128,.3);}
+    .badge-pending{background:rgba(251,191,36,.12);color:var(--yellow);border:1px solid rgba(251,191,36,.3);}
+    .badge-failed{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.3);}
+    .badge-new{background:rgba(59,110,248,.12);color:var(--blue2);border:1px solid rgba(59,110,248,.3);}
+    .badge-processing{background:rgba(251,191,36,.12);color:var(--yellow);border:1px solid rgba(251,191,36,.3);}
+    .badge-delivered{background:rgba(74,222,128,.12);color:var(--green);border:1px solid rgba(74,222,128,.3);}
+    .badge-cancelled{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.3);}
+    .action-btn{padding:5px 12px;border-radius:8px;font-size:.75rem;font-weight:700;cursor:pointer;
+      transition:all .2s;font-family:'Cairo',sans-serif;}
+    .action-btn.edit{background:rgba(59,110,248,.15);color:var(--blue2);border:1px solid rgba(59,110,248,.25);}
+    .action-btn.edit:hover{background:rgba(59,110,248,.25);}
+    .action-btn.deliver{background:rgba(74,222,128,.12);color:var(--green);border:1px solid rgba(74,222,128,.3);}
+    .action-btn.deliver:hover{background:rgba(74,222,128,.22);}
+
+    /* PAGINATION */
+    .pagination{display:flex;gap:8px;align-items:center;justify-content:center;padding:16px;}
+    .page-btn{padding:7px 14px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;
+      border:1.5px solid var(--border);color:var(--gray);background:none;font-family:'Cairo',sans-serif;transition:all .2s;}
+    .page-btn:hover,.page-btn.active{border-color:var(--blue);color:var(--white);}
+    .page-info{font-size:.82rem;color:var(--gray);}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);
+      z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
+      opacity:0;pointer-events:none;transition:opacity .3s;}
+    .modal-overlay.open{opacity:1;pointer-events:all;}
+    .modal{background:var(--card2);border:1px solid var(--border);border-radius:20px;
+      width:100%;max-width:500px;padding:28px;position:relative;max-height:90vh;overflow-y:auto;}
+    .modal h2{font-size:1.15rem;font-weight:800;margin-bottom:18px;}
+    .modal-close{position:absolute;left:18px;top:16px;color:var(--gray);font-size:1.2rem;padding:4px 8px;border-radius:6px;}
+    .modal-close:hover{color:var(--white);}
+    .form-group{margin-bottom:14px;}
+    .form-group label{display:block;font-size:.82rem;font-weight:700;color:var(--gray);margin-bottom:6px;}
+    .form-group select,.form-group input,.form-group textarea{width:100%;padding:10px 14px;
+      background:#0d0d1e;border:1.5px solid var(--border);border-radius:10px;color:var(--white);
+      font-size:.88rem;font-family:'Cairo',sans-serif;outline:none;}
+    .form-group textarea{min-height:80px;resize:vertical;}
+    .modal-actions{display:flex;gap:10px;margin-top:20px;}
+    .modal-actions button{flex:1;padding:11px;border-radius:12px;font-size:.9rem;font-weight:700;font-family:'Cairo',sans-serif;}
+
+    /* PRODUCTS SECTION */
+    .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:20px;}
+    .prod-item{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:16px;}
+    .prod-item h3{font-size:1rem;font-weight:800;margin-bottom:4px;}
+    .prod-meta{font-size:.8rem;color:var(--gray);margin-bottom:12px;}
+    .prod-price{font-size:1.3rem;font-weight:900;color:var(--blue2);margin-bottom:12px;}
+    .prod-actions{display:flex;gap:8px;}
+
+    /* TABS */
+    .tabs{display:flex;gap:4px;padding:16px 20px 0;border-bottom:1px solid var(--border);}
+    .tab{padding:10px 18px;font-size:.88rem;font-weight:700;cursor:pointer;
+      border-bottom:2px solid transparent;color:var(--gray);transition:all .2s;background:none;border-left:none;border-right:none;border-top:none;}
+    .tab.active{color:var(--white);border-bottom-color:var(--blue);}
+    .tab-content{display:none;}
+    .tab-content.active{display:block;}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:24px;left:24px;background:#1e1e34;border:1px solid var(--border);
+      border-radius:12px;padding:12px 20px;font-size:.88rem;font-weight:600;
+      z-index:999;transform:translateY(60px);opacity:0;transition:all .3s;}
+    .toast.show{transform:translateY(0);opacity:1;}
+    .toast.success{border-color:rgba(74,222,128,.4);color:var(--green);}
+    .toast.error{border-color:rgba(248,113,113,.4);color:var(--red);}
+
+    .spinner{width:22px;height:22px;border:3px solid rgba(59,110,248,.2);border-top-color:var(--blue);
+      border-radius:50%;animation:spin .8s linear infinite;margin:40px auto;}
+    .empty{text-align:center;color:var(--gray);padding:40px;font-size:.9rem;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    @media(max-width:768px){
+      .sidebar{display:none;}
+      .main{margin-right:0;padding:16px;}
+      .stats-grid{grid-template-columns:repeat(2,1fr);}
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-logo"><span>🛡️</span><span>SubsBH Admin</span></div>
+  <button class="nav-item active" onclick="showTab('orders')" id="tab-orders-btn"><span class="ni-icon">📦</span> الطلبات</button>
+  <button class="nav-item" onclick="showTab('products')" id="tab-products-btn"><span class="ni-icon">🛒</span> المنتجات</button>
+  <button class="nav-item" onclick="window.open('/', '_blank')"><span class="ni-icon">🌐</span> عرض المتجر</button>
+  <div class="sidebar-bottom">
+    <button class="logout-btn" onclick="logout()"><span>🚪</span> تسجيل خروج</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ORDERS TAB -->
+  <div id="tab-orders" class="tab-content active">
+    <div class="topbar">
+      <h1>📦 إدارة الطلبات</h1>
+      <div class="topbar-actions">
+        <button class="btn-sm btn-outline" onclick="loadOrders()">🔄 تحديث</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-label">إجمالي الطلبات</div><div class="stat-value" id="st-total">–</div></div>
+      <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">مدفوعة</div><div class="stat-value stat-green" id="st-paid">–</div></div>
+      <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-label">معلقة</div><div class="stat-value stat-yellow" id="st-pending">–</div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-label">مُسلَّمة</div><div class="stat-value stat-blue" id="st-delivered">–</div></div>
+      <div class="stat-card"><div class="stat-icon">💵</div><div class="stat-label">الإيرادات (BD)</div><div class="stat-value stat-green" id="st-revenue">–</div></div>
+    </div>
+
+    <div class="section-card">
+      <div class="filter-row">
+        <select id="filterPayment" onchange="loadOrders()">
+          <option value="">كل حالات الدفع</option>
+          <option value="pending">معلق</option>
+          <option value="paid">مدفوع</option>
+          <option value="failed">فاشل</option>
+        </select>
+        <select id="filterStatus" onchange="loadOrders()">
+          <option value="">كل حالات الطلب</option>
+          <option value="new">جديد</option>
+          <option value="processing">قيد المعالجة</option>
+          <option value="delivered">مُسلَّم</option>
+          <option value="cancelled">ملغي</option>
+        </select>
+      </div>
+      <div id="ordersTableWrap">
+        <div class="spinner"></div>
+      </div>
+      <div class="pagination" id="ordersPagination"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS TAB -->
+  <div id="tab-products" class="tab-content">
+    <div class="topbar">
+      <h1>🛒 إدارة المنتجات</h1>
+      <div class="topbar-actions">
+        <button class="btn-sm btn-blue" onclick="openProductModal()">+ إضافة منتج</button>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="prod-grid" id="prodGrid"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ORDER EDIT MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('orderModal')">✕</button>
+    <h2>تعديل الطلب</h2>
+    <input type="hidden" id="editOrderId" />
+    <div class="form-group">
+      <label>حالة الدفع</label>
+      <select id="editPaymentStatus">
+        <option value="pending">معلق</option>
+        <option value="paid">مدفوع</option>
+        <option value="failed">فاشل</option>
+        <option value="refunded">مُسترجع</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>حالة الطلب</label>
+      <select id="editOrderStatus">
+        <option value="new">جديد</option>
+        <option value="processing">قيد المعالجة</option>
+        <option value="delivered">مُسلَّم</option>
+        <option value="cancelled">ملغي</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>تفاصيل التسليم (يُرسل للعميل)</label>
+      <textarea id="editDelivery" placeholder="بيانات الحساب أو رابط الاشتراك..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>ملاحظات داخلية</label>
+      <textarea id="editNotes" placeholder="ملاحظات للإدارة فقط..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-blue" onclick="saveOrder()" style="padding:11px;">حفظ</button>
+      <button class="btn-sm btn-outline" onclick="closeModal('orderModal')" style="padding:11px;">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+    <h2 id="prodModalTitle">إضافة منتج</h2>
+    <input type="hidden" id="editProdId" />
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group"><label>الاسم بالعربي *</label><input id="pNameAr" placeholder="جيميني برو" /></div>
+      <div class="form-group"><label>الاسم بالإنجليزي *</label><input id="pNameEn" placeholder="Gemini Pro" /></div>
+      <div class="form-group"><label>الخدمة</label><input id="pService" placeholder="Google" /></div>
+      <div class="form-group"><label>السعر (BD) *</label><input id="pPrice" type="number" step="0.001" placeholder="7.500" /></div>
+      <div class="form-group"><label>المدة (عربي)</label><input id="pDurAr" placeholder="12 شهر" /></div>
+      <div class="form-group"><label>المدة (إنجليزي)</label><input id="pDurEn" placeholder="12 Months" /></div>
+      <div class="form-group"><label>الشارة (عربي)</label><input id="pBadgeAr" placeholder="الأكثر طلبًا" /></div>
+      <div class="form-group"><label>الشارة (إنجليزي)</label><input id="pBadgeEn" placeholder="Most Popular" /></div>
+    </div>
+    <div class="form-group"><label>رابط الصورة</label><input id="pImg" placeholder="https://..." /></div>
+    <div class="form-group"><label>الوصف عربي</label><textarea id="pDescAr" placeholder="وصف المنتج..."></textarea></div>
+    <div class="form-group"><label>الوصف إنجليزي</label><textarea id="pDescEn" placeholder="Product description..."></textarea></div>
+    <div style="display:flex;gap:16px;align-items:center;margin-bottom:10px;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--gray);cursor:pointer;">
+        <input type="checkbox" id="pFeatured" style="width:auto;padding:0;" /> مميز (featured)
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--gray);cursor:pointer;">
+        <input type="checkbox" id="pActive" checked style="width:auto;padding:0;" /> نشط
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-blue" onclick="saveProduct()" style="padding:11px;">حفظ</button>
+      <button class="btn-sm btn-outline" onclick="closeModal('productModal')" style="padding:11px;">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const TOKEN = () => localStorage.getItem('sbh_token');
+
+  // Auth check
+  (async () => {
+    try {
+      const r = await fetch('/api/admin/me', { headers: { Authorization: 'Bearer ' + TOKEN() } });
+      if (!r.ok) throw new Error();
+    } catch {
+      localStorage.removeItem('sbh_token');
+      location.href = '/admin';
+    }
+  })();
+
+  function logout() { localStorage.removeItem('sbh_token'); location.href = '/admin'; }
+
+  const authHeaders = () => ({ 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOKEN() });
+
+  // ── TABS ───────────────────────────────────────────────────────
+  function showTab(name) {
+    ['orders','products'].forEach(t => {
+      document.getElementById('tab-'+t).classList.remove('active');
+      document.getElementById('tab-'+t+'-btn').classList.remove('active');
+    });
+    document.getElementById('tab-'+name).classList.add('active');
+    document.getElementById('tab-'+name+'-btn').classList.add('active');
+    if (name === 'orders') loadOrders();
+    if (name === 'products') loadProducts();
+  }
+
+  // ── TOAST ──────────────────────────────────────────────────────
+  function toast(msg, type = 'success') {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.className = `toast show ${type}`;
+    setTimeout(() => el.classList.remove('show'), 3000);
+  }
+
+  // ── MODALS ─────────────────────────────────────────────────────
+  function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); }));
+
+  // ── STATS ──────────────────────────────────────────────────────
+  async function loadStats() {
+    const r = await fetch('/api/orders/stats/summary', { headers: authHeaders() });
+    const d = await r.json();
+    document.getElementById('st-total').textContent = d.totalOrders;
+    document.getElementById('st-paid').textContent  = d.paidOrders;
+    document.getElementById('st-pending').textContent = d.pendingOrders;
+    document.getElementById('st-delivered').textContent = d.deliveredOrders;
+    document.getElementById('st-revenue').textContent = (d.totalRevenue || 0).toFixed(3);
+  }
+
+  // ── ORDERS ─────────────────────────────────────────────────────
+  let currentPage = 1;
+
+  async function loadOrders(page = 1) {
+    currentPage = page;
+    document.getElementById('ordersTableWrap').innerHTML = '<div class="spinner"></div>';
+    const payStatus = document.getElementById('filterPayment').value;
+    const ordStatus = document.getElementById('filterStatus').value;
+    const params = new URLSearchParams({ page, limit: 15 });
+    if (payStatus) params.set('paymentStatus', payStatus);
+    if (ordStatus) params.set('status', ordStatus);
+    try {
+      const [statsR, ordersR] = await Promise.all([
+        fetch('/api/orders/stats/summary', { headers: authHeaders() }),
+        fetch('/api/orders?' + params, { headers: authHeaders() }),
+      ]);
+      const stats  = await statsR.json();
+      const data   = await ordersR.json();
+      updateStats(stats);
+      renderOrdersTable(data.orders);
+      renderPagination(data.page, data.pages);
+    } catch (err) {
+      document.getElementById('ordersTableWrap').innerHTML = '<div class="empty">خطأ في تحميل الطلبات</div>';
+    }
+  }
+
+  function updateStats(d) {
+    document.getElementById('st-total').textContent = d.totalOrders;
+    document.getElementById('st-paid').textContent  = d.paidOrders;
+    document.getElementById('st-pending').textContent = d.pendingOrders;
+    document.getElementById('st-delivered').textContent = d.deliveredOrders;
+    document.getElementById('st-revenue').textContent = (d.totalRevenue || 0).toFixed(3);
+  }
+
+  function payBadge(s) {
+    const map = { paid:'مدفوع', pending:'معلق', failed:'فاشل', refunded:'مُسترجع' };
+    const cls = { paid:'paid', pending:'pending', failed:'failed', refunded:'failed' };
+    return `<span class="badge badge-${cls[s]||'pending'}">${map[s]||s}</span>`;
+  }
+  function ordBadge(s) {
+    const map = { new:'جديد', processing:'قيد المعالجة', delivered:'مُسلَّم', cancelled:'ملغي' };
+    return `<span class="badge badge-${s}">${map[s]||s}</span>`;
+  }
+
+  function renderOrdersTable(orders) {
+    if (!orders.length) { document.getElementById('ordersTableWrap').innerHTML = '<div class="empty">لا توجد طلبات</div>'; return; }
+    const rows = orders.map(o => `
+      <tr>
+        <td><strong>${o.orderNumber}</strong></td>
+        <td>${o.customerName}<br/><small style="color:var(--gray)">${o.customerPhone}</small></td>
+        <td>${o.productName}</td>
+        <td><strong>${o.productPrice.toFixed(3)} BD</strong></td>
+        <td>${payBadge(o.paymentStatus)}</td>
+        <td>${ordBadge(o.status)}</td>
+        <td>${new Date(o.createdAt).toLocaleDateString('ar-BH')}</td>
+        <td>
+          <button class="action-btn edit" onclick="editOrder('${o._id}','${o.paymentStatus}','${o.status}',\`${(o.deliveryNote||'').replace(/`/g,'')}\`,\`${(o.adminNotes||'').replace(/`/g,'')}\`)">✏️ تعديل</button>
+        </td>
+      </tr>`).join('');
+    document.getElementById('ordersTableWrap').innerHTML = `
+      <table>
+        <thead><tr>
+          <th>رقم الطلب</th><th>العميل</th><th>المنتج</th><th>المبلغ</th>
+          <th>الدفع</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  function renderPagination(page, pages) {
+    if (pages <= 1) { document.getElementById('ordersPagination').innerHTML = ''; return; }
+    let html = '';
+    if (page > 1) html += `<button class="page-btn" onclick="loadOrders(${page-1})">‹ السابق</button>`;
+    html += `<span class="page-info">صفحة ${page} من ${pages}</span>`;
+    if (page < pages) html += `<button class="page-btn" onclick="loadOrders(${page+1})">التالي ›</button>`;
+    document.getElementById('ordersPagination').innerHTML = html;
+  }
+
+  let _editOrderId = null;
+  function editOrder(id, payStatus, ordStatus, delivery, notes) {
+    _editOrderId = id;
+    document.getElementById('editOrderId').value    = id;
+    document.getElementById('editPaymentStatus').value = payStatus;
+    document.getElementById('editOrderStatus').value   = ordStatus;
+    document.getElementById('editDelivery').value   = delivery;
+    document.getElementById('editNotes').value      = notes;
+    openModal('orderModal');
+  }
+
+  async function saveOrder() {
+    const id = document.getElementById('editOrderId').value;
+    try {
+      const r = await fetch(`/api/orders/${id}`, {
+        method: 'PATCH', headers: authHeaders(),
+        body: JSON.stringify({
+          paymentStatus: document.getElementById('editPaymentStatus').value,
+          status:        document.getElementById('editOrderStatus').value,
+          deliveryNote:  document.getElementById('editDelivery').value,
+          adminNotes:    document.getElementById('editNotes').value,
+        }),
+      });
+      if (!r.ok) throw new Error();
+      closeModal('orderModal');
+      toast('✅ تم الحفظ بنجاح');
+      loadOrders(currentPage);
+    } catch { toast('❌ حدث خطأ', 'error'); }
+  }
+
+  // ── PRODUCTS ───────────────────────────────────────────────────
+  async function loadProducts() {
+    document.getElementById('prodGrid').innerHTML = '<div class="spinner"></div>';
+    try {
+      const r = await fetch('/api/products/all', { headers: authHeaders() });
+      const products = await r.json();
+      if (!products.length) { document.getElementById('prodGrid').innerHTML = '<div class="empty">لا توجد منتجات</div>'; return; }
+      document.getElementById('prodGrid').innerHTML = products.map(p => `
+        <div class="prod-item">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span class="badge ${p.active ? 'badge-delivered' : 'badge-cancelled'}">${p.active ? 'نشط' : 'مخفي'}</span>
+            ${p.featured ? '<span class="badge badge-new">مميز</span>' : ''}
+          </div>
+          <h3>${p.nameAr}</h3>
+          <div class="prod-meta">${p.service || ''} • ${p.duration || ''}</div>
+          <div class="prod-price">${p.price.toFixed(3)} BD</div>
+          <div class="prod-actions">
+            <button class="action-btn edit" onclick="editProduct(${JSON.stringify(p).replace(/"/g,'&quot;')})">✏️ تعديل</button>
+            <button class="action-btn" style="background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.3);" onclick="deleteProduct('${p._id}')">🗑️</button>
+          </div>
+        </div>`).join('');
+    } catch { document.getElementById('prodGrid').innerHTML = '<div class="empty">خطأ في التحميل</div>'; }
+  }
+
+  function openProductModal() {
+    document.getElementById('prodModalTitle').textContent = 'إضافة منتج جديد';
+    document.getElementById('editProdId').value = '';
+    ['pNameAr','pNameEn','pService','pPrice','pDurAr','pDurEn','pBadgeAr','pBadgeEn','pImg','pDescAr','pDescEn'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('pFeatured').checked = false;
+    document.getElementById('pActive').checked   = true;
+    openModal('productModal');
+  }
+
+  function editProduct(p) {
+    document.getElementById('prodModalTitle').textContent = 'تعديل المنتج';
+    document.getElementById('editProdId').value  = p._id;
+    document.getElementById('pNameAr').value     = p.nameAr || '';
+    document.getElementById('pNameEn').value     = p.nameEn || '';
+    document.getElementById('pService').value    = p.service || '';
+    document.getElementById('pPrice').value      = p.price || '';
+    document.getElementById('pDurAr').value      = p.duration || '';
+    document.getElementById('pDurEn').value      = p.durationEn || '';
+    document.getElementById('pBadgeAr').value    = p.badge || '';
+    document.getElementById('pBadgeEn').value    = p.badgeEn || '';
+    document.getElementById('pImg').value        = p.imageUrl || '';
+    document.getElementById('pDescAr').value     = p.descAr || '';
+    document.getElementById('pDescEn').value     = p.descEn || '';
+    document.getElementById('pFeatured').checked = !!p.featured;
+    document.getElementById('pActive').checked   = p.active !== false;
+    openModal('productModal');
+  }
+
+  async function saveProduct() {
+    const id = document.getElementById('editProdId').value;
+    const body = {
+      nameAr: document.getElementById('pNameAr').value.trim(),
+      nameEn: document.getElementById('pNameEn').value.trim(),
+      service: document.getElementById('pService').value.trim(),
+      price:   parseFloat(document.getElementById('pPrice').value),
+      duration: document.getElementById('pDurAr').value.trim(),
+      durationEn: document.getElementById('pDurEn').value.trim(),
+      badge:   document.getElementById('pBadgeAr').value.trim(),
+      badgeEn: document.getElementById('pBadgeEn').value.trim(),
+      imageUrl: document.getElementById('pImg').value.trim(),
+      descAr:  document.getElementById('pDescAr').value.trim(),
+      descEn:  document.getElementById('pDescEn').value.trim(),
+      featured: document.getElementById('pFeatured').checked,
+      active:   document.getElementById('pActive').checked,
+    };
+    if (!body.nameAr || !body.nameEn || isNaN(body.price)) { toast('يرجى ملء الحقول المطلوبة', 'error'); return; }
+    try {
+      const url    = id ? `/api/products/${id}` : '/api/products';
+      const method = id ? 'PUT' : 'POST';
+      const r = await fetch(url, { method, headers: authHeaders(), body: JSON.stringify(body) });
+      if (!r.ok) throw new Error();
+      closeModal('productModal');
+      toast('✅ تم الحفظ');
+      loadProducts();
+    } catch { toast('❌ حدث خطأ', 'error'); }
+  }
+
+  async function deleteProduct(id) {
+    if (!confirm('هل أنت متأكد من حذف المنتج؟')) return;
+    try {
+      await fetch(`/api/products/${id}`, { method: 'DELETE', headers: authHeaders() });
+      toast('✅ تم الحذف');
+      loadProducts();
+    } catch { toast('❌ حدث خطأ', 'error'); }
+  }
+
+  // ── SEED (first time setup) ───────────────────────────────────
+  async function seedProducts() {
+    await fetch('/api/products/seed', { method: 'POST', headers: authHeaders() });
+    loadProducts();
+  }
+
+  // ── INIT ───────────────────────────────────────────────────────
+  loadOrders();
+</script>
+</body>
+</html>
